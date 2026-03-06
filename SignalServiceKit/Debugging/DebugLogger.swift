@@ -95,6 +95,12 @@ public final class DebugLogger {
         return dirPath
     }()
 
+    public static let intentsExtensionDebugLogsDirPath = {
+        let dirPath = OWSFileSystem.appSharedDataDirectoryPath().appendingPathComponent("IntentsExtensionLogs")
+        OWSFileSystem.ensureDirectoryExists(dirPath)
+        return dirPath
+    }()
+
 #if TESTABLE_BUILD
     public static let testDebugLogsDirPath = TestAppContext.testDebugLogsDirPath
 #endif
@@ -103,6 +109,7 @@ public final class DebugLogger {
         DebugLogger.mainAppDebugLogsDirPath,
         DebugLogger.shareExtensionDebugLogsDirPath,
         DebugLogger.nseDebugLogsDirPath,
+        DebugLogger.intentsExtensionDebugLogsDirPath,
     ]
 
     public static let errorLogsDir = URL(fileURLWithPath: OWSFileSystem.cachesDirectoryPath().appendingPathComponent("ErrorLogs"))

@@ -38,6 +38,8 @@
 		<string>group.$(SIGNAL_BUNDLEID_PREFIX).signal.group</string>
 		<string>group.$(SIGNAL_BUNDLEID_PREFIX).signal.group.staging</string>
 	</array>
+	<key>com.apple.developer.siri</key>
+	<true/>
 	<key>keychain-access-groups</key>
 	<array>
 		<string>$(AppIdentifierPrefix)$(SIGNAL_BUNDLEID_PREFIX).signal</string>

@@ -95,6 +95,8 @@
 	<string>Signal needs access to your microphone to make and receive phone calls and record voice messages.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Signal will save photos to your library.</string>
+	<key>NSSiriUsageDescription</key>
+	<string>Signal uses Siri to let you send messages by voice. When enabled, message content and contact names are processed by Apple.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Signal will let you choose which photos from your library to send.</string>
 	<key>NSUserActivityTypes</key>

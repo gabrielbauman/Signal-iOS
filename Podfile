@@ -88,6 +88,9 @@ end
 target 'SignalNSE' do
 end
 
+target 'SignalIntents' do
+end
+
 post_install do |installer|
   enable_strip(installer)
   enable_extension_support_for_purelayout(installer)
@@ -255,6 +258,7 @@ def copy_acknowledgements
     'SignalNSE',
     'SignalServiceKit',
     'SignalServiceKitTests',
+    'SignalIntents',
     'SignalShareExtension',
     'SignalTests',
     'SignalUI',

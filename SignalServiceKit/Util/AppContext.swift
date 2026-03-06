@@ -14,6 +14,7 @@ public enum AppContextType: CaseIterable, CustomStringConvertible {
     case main
     case nse
     case share
+    case intents
 
     public var description: String {
         // This appears to be the default behavior but it's not actually specified by the swift documentation
@@ -25,6 +26,8 @@ public enum AppContextType: CaseIterable, CustomStringConvertible {
             return "nse"
         case .share:
             return "share"
+        case .intents:
+            return "intents"
         }
     }
 }

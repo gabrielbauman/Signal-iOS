@@ -4018,6 +4018,11 @@
 		F9FA363629F335E500C13830 /* ProvisioningCipherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FA363529F335E500C13830 /* ProvisioningCipherTests.swift */; };
 		F9FAABD829DB55940004B383 /* Progress+Signal.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FAABD729DB55940004B383 /* Progress+Signal.swift */; };
 		FCB11D8C1A129A76002F93FB /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FCB11D8B1A129A76002F93FB /* CoreMedia.framework */; };
+		1A375077BF08D37AB7815C7B /* IntentHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4D4D3E80F84FE47A92627CF /* IntentHandler.swift */; };
+		63DD3E8DCD5B4DE87EB84ACA /* SendMessageIntentHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1D8FAE10D01261F7710F97 /* SendMessageIntentHandler.swift */; };
+		4D92AE60271231095D17343D /* IntentsExtensionContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F1238CF016ACAB4AD3C9E3 /* IntentsExtensionContext.swift */; };
+		01F46B727655F3F5E0A5E56A /* IntentsEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0079D6F7EF8C79AEB1AA3D07 /* IntentsEnvironment.swift */; };
+		75FBF76B34291E4DB5F0922E /* SignalIntents.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 47FF690F5F9EA795C289BA25 /* SignalIntents.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4119,6 +4124,13 @@
 			remoteGlobalIDString = F9C5C896289451B900548EEE;
 			remoteInfo = SignalServiceKit;
 		};
+		A71F906FE462555C3F18F823 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D221A080169C9E5E00537ABF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4226E13E35A3F07205739386;
+			remoteInfo = SignalIntents;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -4130,6 +4142,7 @@
 			files = (
 				342FFE8F27245851000AC89F /* SignalNSE.appex in Embed Foundation Extensions */,
 				453518721FC635DD00210559 /* SignalShareExtension.appex in Embed Foundation Extensions */,
+				75FBF76B34291E4DB5F0922E /* SignalIntents.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -8333,6 +8346,14 @@
 		FEFD8A174F57F4C221747D51 /* Pods-SignalServiceKitTests.app store release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SignalServiceKitTests.app store release.xcconfig"; path = "Target Support Files/Pods-SignalServiceKitTests/Pods-SignalServiceKitTests.app store release.xcconfig"; sourceTree = "<group>"; };
 		FF348A86F3FA1E5B5A62F033 /* Pods-SignalNSE.profiling.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SignalNSE.profiling.xcconfig"; path = "Target Support Files/Pods-SignalNSE/Pods-SignalNSE.profiling.xcconfig"; sourceTree = "<group>"; };
 		FF39DCC8D1F7DFD3708276E2 /* Pods-SignalTests.app store release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SignalTests.app store release.xcconfig"; path = "Target Support Files/Pods-SignalTests/Pods-SignalTests.app store release.xcconfig"; sourceTree = "<group>"; };
+		47FF690F5F9EA795C289BA25 /* SignalIntents.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SignalIntents.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F4D4D3E80F84FE47A92627CF /* IntentHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentHandler.swift; sourceTree = "<group>"; };
+		BB1D8FAE10D01261F7710F97 /* SendMessageIntentHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendMessageIntentHandler.swift; sourceTree = "<group>"; };
+		36F1238CF016ACAB4AD3C9E3 /* IntentsExtensionContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentsExtensionContext.swift; sourceTree = "<group>"; };
+		0079D6F7EF8C79AEB1AA3D07 /* IntentsEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentsEnvironment.swift; sourceTree = "<group>"; };
+		2609839E736CC7B9701CAE29 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		296793CE307042305AE22681 /* SignalIntents.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SignalIntents.entitlements; sourceTree = "<group>"; };
+		3C68CAEE16BD92FFE6D3794B /* SignalIntents-AppStore.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "SignalIntents-AppStore.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -8437,6 +8458,13 @@
 			files = (
 				259D4DF2486F14DB112B3999 /* Pods_SignalServiceKitTests.framework in Frameworks */,
 				F9C5C89F289451B900548EEE /* SignalServiceKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB2AA8BC0F4541F0AA862C25 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -11971,6 +11999,7 @@
 				D221A093169C9E5E00537ABF /* Signal */,
 				342FFE8927245850000AC89F /* SignalNSE */,
 				453518691FC635DD00210559 /* SignalShareExtension */,
+				613509DA4934A6D435AFAF3F /* SignalIntents */,
 				34A954A9271A471200B05242 /* SignalUI */,
 				F9C5C898289451B900548EEE /* SignalServiceKit */,
 				05EA61412CC9437300B16D4E /* Config */,
@@ -11990,6 +12019,7 @@
 				F9C5C897289451B900548EEE /* SignalServiceKit.framework */,
 				F9C5C89E289451B900548EEE /* SignalServiceKitTests.xctest */,
 				453518681FC635DD00210559 /* SignalShareExtension.appex */,
+				47FF690F5F9EA795C289BA25 /* SignalIntents.appex */,
 				D221A0AA169C9E5F00537ABF /* SignalTests.xctest */,
 				34A954A8271A471200B05242 /* SignalUI.framework */,
 				34A954B1271A471300B05242 /* SignalUITests.xctest */,
@@ -15604,6 +15634,20 @@
 			path = Requests;
 			sourceTree = "<group>";
 		};
+		613509DA4934A6D435AFAF3F /* SignalIntents */ = {
+			isa = PBXGroup;
+			children = (
+				3C68CAEE16BD92FFE6D3794B /* SignalIntents-AppStore.entitlements */,
+				296793CE307042305AE22681 /* SignalIntents.entitlements */,
+				2609839E736CC7B9701CAE29 /* Info.plist */,
+				F4D4D3E80F84FE47A92627CF /* IntentHandler.swift */,
+				0079D6F7EF8C79AEB1AA3D07 /* IntentsEnvironment.swift */,
+				36F1238CF016ACAB4AD3C9E3 /* IntentsExtensionContext.swift */,
+				BB1D8FAE10D01261F7710F97 /* SendMessageIntentHandler.swift */,
+			);
+			path = SignalIntents;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -15765,6 +15809,7 @@
 			);
 			dependencies = (
 				453518711FC635DD00210559 /* PBXTargetDependency */,
+				8C6A2780237A2CFACF799D68 /* PBXTargetDependency */,
 				34A954BC271A471300B05242 /* PBXTargetDependency */,
 				342FFE8E27245851000AC89F /* PBXTargetDependency */,
 				F9C5C8A9289451B900548EEE /* PBXTargetDependency */,
@@ -15833,6 +15878,23 @@
 			productName = SignalServiceKitTests;
 			productReference = F9C5C89E289451B900548EEE /* SignalServiceKitTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4226E13E35A3F07205739386 /* SignalIntents */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DB3CD8B2EAA018F90CA68C74 /* Build configuration list for PBXNativeTarget "SignalIntents" */;
+			buildPhases = (
+				4A35969F465A90D2AC0C7B16 /* Sources */,
+				FB2AA8BC0F4541F0AA862C25 /* Frameworks */,
+				8D8DF4C6CC26400DC0E503E2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SignalIntents;
+			productName = SignalIntents;
+			productReference = 47FF690F5F9EA795C289BA25 /* SignalIntents.appex */;
+			productType = "com.apple.product-type.intents-service-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -15988,6 +16050,7 @@
 				D221A0A9169C9E5F00537ABF /* SignalTests */,
 				453518671FC635DD00210559 /* SignalShareExtension */,
 				342FFE8727245850000AC89F /* SignalNSE */,
+				4226E13E35A3F07205739386 /* SignalIntents */,
 				34A954A7271A471200B05242 /* SignalUI */,
 				34A954B0271A471300B05242 /* SignalUITests */,
 				F9C5C896289451B900548EEE /* SignalServiceKit */,
@@ -17389,6 +17452,13 @@
 				D90AA39E2CC9616B00021CB0 /* sticker_pack_02.txtproto in Resources */,
 				F908AA7D28CE629700472E68 /* test-apng.png in Resources */,
 				F927478828CFE9B10056EAFE /* test-png.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D8DF4C6CC26400DC0E503E2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -20316,6 +20386,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4A35969F465A90D2AC0C7B16 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A375077BF08D37AB7815C7B /* IntentHandler.swift in Sources */,
+				63DD3E8DCD5B4DE87EB84ACA /* SendMessageIntentHandler.swift in Sources */,
+				4D92AE60271231095D17343D /* IntentsExtensionContext.swift in Sources */,
+				01F46B727655F3F5E0A5E56A /* IntentsEnvironment.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -20388,6 +20469,11 @@
 			isa = PBXTargetDependency;
 			target = F9C5C896289451B900548EEE /* SignalServiceKit */;
 			targetProxy = F9C5C8A8289451B900548EEE /* PBXContainerItemProxy */;
+		};
+		8C6A2780237A2CFACF799D68 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4226E13E35A3F07205739386 /* SignalIntents */;
+			targetProxy = A71F906FE462555C3F18F823 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -22604,6 +22690,80 @@
 			};
 			name = "Testable Release";
 		};
+		519A8D76D32E97D21F7B62E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SignalIntents/SignalIntents.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				INFOPLIST_FILE = SignalIntents/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.intents";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B559BD014E5178BC9B523D09 /* "App Store Release" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "SignalIntents/SignalIntents-AppStore.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				INFOPLIST_FILE = SignalIntents/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.intents";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "App Store Release";
+		};
+		D4997B6776232D1617427565 /* Profiling */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SignalIntents/SignalIntents.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				INFOPLIST_FILE = SignalIntents/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.intents";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profiling;
+		};
+		57D10776E9DC877338053A1F /* "Testable Release" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SignalIntents/SignalIntents.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				INFOPLIST_FILE = SignalIntents/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.intents";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Testable Release";
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -22702,6 +22862,17 @@
 				F9C5C8B1289451B900548EEE /* App Store Release */,
 				F9C5C8B2289451B900548EEE /* Profiling */,
 				F9C5C8B3289451B900548EEE /* Testable Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "App Store Release";
+		};
+		DB3CD8B2EAA018F90CA68C74 /* Build configuration list for PBXNativeTarget "SignalIntents" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				519A8D76D32E97D21F7B62E1 /* Debug */,
+				B559BD014E5178BC9B523D09 /* App Store Release */,
+				D4997B6776232D1617427565 /* Profiling */,
+				57D10776E9DC877338053A1F /* Testable Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = "App Store Release";

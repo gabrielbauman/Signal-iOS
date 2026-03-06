@@ -42,6 +42,18 @@ public class SSKPreferences: NSObject {
         store.setBool(newValue, key: areIntentDonationsEnabledKey, transaction: transaction)
     }
 
+    // MARK: - Siri Voice Actions
+
+    private static var areSiriActionsEnabledKey: String { "areSiriActionsEnabled" }
+
+    public static func areSiriActionsEnabled(transaction: DBReadTransaction) -> Bool {
+        return store.getBool(areSiriActionsEnabledKey, defaultValue: false, transaction: transaction)
+    }
+
+    public static func setAreSiriActionsEnabled(_ newValue: Bool, transaction: DBWriteTransaction) {
+        store.setBool(newValue, key: areSiriActionsEnabledKey, transaction: transaction)
+    }
+
     // MARK: -
 
     @objc

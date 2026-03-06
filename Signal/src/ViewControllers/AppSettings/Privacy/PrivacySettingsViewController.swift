@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
 
+import Intents
 import SignalServiceKit
 import SignalUI
 
@@ -243,6 +244,30 @@ class PrivacySettingsViewController: OWSTableViewController2 {
         ))
         contents.add(callsSection)
 
+        let siriSection = OWSTableSection()
+        siriSection.headerTitle = OWSLocalizedString(
+            "SETTINGS_SIRI_SECTION_TITLE",
+            comment: "Header for the Siri voice actions section in privacy settings."
+        )
+        siriSection.footerTitle = OWSLocalizedString(
+            "SETTINGS_SIRI_SECTION_FOOTER",
+            comment: "Footer explaining that Siri voice actions send message content and contact names to Apple servers."
+        )
+        siriSection.add(.switch(
+            withText: OWSLocalizedString(
+                "SETTINGS_SIRI_SEND_MESSAGES_TOGGLE",
+                comment: "Label for the toggle to enable sending messages via Siri voice commands."
+            ),
+            isOn: {
+                return SSKEnvironment.shared.databaseStorageRef.read { tx in
+                    SSKPreferences.areSiriActionsEnabled(transaction: tx)
+                }
+            },
+            target: self,
+            selector: #selector(didToggleSiriActionsSwitch)
+        ))
+        contents.add(siriSection)
+
         let advancedSection = OWSTableSection()
         advancedSection.footerTitle = OWSLocalizedString(
             "SETTINGS_PRIVACY_ADVANCED_FOOTER",
@@ -337,6 +362,54 @@ class PrivacySettingsViewController: OWSTableViewController2 {
             )
         }
         return DateUtil.formatDuration(seconds: UInt32(value), useShortFormat: useShortFormat)
+    }
+
+    @objc
+    private func didToggleSiriActionsSwitch(_ sender: UISwitch) {
+        if sender.isOn {
+            let actionSheet = ActionSheetController(
+                title: OWSLocalizedString(
+                    "SETTINGS_SIRI_PRIVACY_WARNING_TITLE",
+                    comment: "Title for the Siri privacy warning alert."
+                ),
+                message: OWSLocalizedString(
+                    "SETTINGS_SIRI_PRIVACY_WARNING_MESSAGE",
+                    comment: "Message warning that enabling Siri will send message content and contact names to Apple servers for processing."
+                )
+            )
+            actionSheet.addAction(ActionSheetAction(
+                title: OWSLocalizedString(
+                    "SETTINGS_SIRI_ENABLE_BUTTON",
+                    comment: "Button to confirm enabling Siri voice actions after reading the privacy warning."
+                ),
+                style: .default,
+                handler: { [weak self] _ in
+                    INPreferences.requestSiriAuthorization { status in
+                        DispatchQueue.main.async {
+                            if status == .authorized {
+                                SSKEnvironment.shared.databaseStorageRef.write { tx in
+                                    SSKPreferences.setAreSiriActionsEnabled(true, transaction: tx)
+                                }
+                            }
+                            self?.updateTableContents()
+                        }
+                    }
+                }
+            ))
+            actionSheet.addAction(ActionSheetAction(
+                title: CommonStrings.cancelButton,
+                style: .cancel,
+                handler: { [weak self] _ in
+                    self?.updateTableContents()
+                }
+            ))
+            presentActionSheet(actionSheet)
+        } else {
+            SSKEnvironment.shared.databaseStorageRef.write { tx in
+                SSKPreferences.setAreSiriActionsEnabled(false, transaction: tx)
+            }
+            updateTableContents()
+        }
     }
 
     @objc
