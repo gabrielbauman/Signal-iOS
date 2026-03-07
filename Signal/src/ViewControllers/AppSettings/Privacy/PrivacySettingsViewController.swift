@@ -386,10 +386,26 @@ class PrivacySettingsViewController: OWSTableViewController2 {
                 handler: { [weak self] _ in
                     INPreferences.requestSiriAuthorization { status in
                         DispatchQueue.main.async {
-                            if status == .authorized {
+                            switch status {
+                            case .authorized:
                                 SSKEnvironment.shared.databaseStorageRef.write { tx in
                                     SSKPreferences.setAreSiriActionsEnabled(true, transaction: tx)
                                 }
+                            case .denied, .restricted:
+                                OWSActionSheets.showActionSheet(
+                                    title: OWSLocalizedString(
+                                        "SETTINGS_SIRI_AUTHORIZATION_DENIED_TITLE",
+                                        comment: "Title for alert shown when Siri access is denied."
+                                    ),
+                                    message: OWSLocalizedString(
+                                        "SETTINGS_SIRI_AUTHORIZATION_DENIED_MESSAGE",
+                                        comment: "Message explaining that Siri access was denied and the user should enable it in Settings."
+                                    )
+                                )
+                            case .notDetermined:
+                                break
+                            @unknown default:
+                                break
                             }
                             self?.updateTableContents()
                         }
