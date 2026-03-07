@@ -36,14 +36,19 @@ final class IntentsEnvironment {
             didStartAppSetup = true
         }
 
-        Logger.info("IntentsExtension setUp, pid: \(ProcessInfo.processInfo.processIdentifier)")
+        Logger.info("IntentsExtension setUp, pid: \(ProcessInfo.processInfo.processIdentifier), memoryUsage: \(LocalDevice.memoryUsageString)")
 
         let continuation = try await setUpDatabase()
         continuation.runLaunchTasksIfNeededAndReloadCaches()
-        _ = continuation.setUpLocalIdentifiers(
+        switch continuation.setUpLocalIdentifiers(
             willResumeInProgressRegistration: false,
             canInitiateRegistration: false,
-        )
+        ) {
+        case .corruptRegistrationState:
+            throw SetupError.notRegistered
+        case nil:
+            break
+        }
 
         // Note that this does much more than set a flag; it will also run all
         // deferred blocks.
@@ -92,5 +97,9 @@ final class IntentsEnvironment {
 
         self.finalContinuation = finalContinuation
         return finalContinuation
+    }
+
+    enum SetupError: Error {
+        case notRegistered
     }
 }
