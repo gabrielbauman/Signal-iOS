@@ -23,6 +23,7 @@ final class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
             do {
                 try await environment.ensureReady()
             } catch {
+                Logger.warn("Couldn't set up Intents environment: \(type(of: error))")
                 completion([.unsupported(forReason: .noAccount)])
                 return
             }
@@ -81,6 +82,7 @@ final class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
             do {
                 try await environment.ensureReady()
             } catch {
+                Logger.warn("Couldn't set up Intents environment: \(type(of: error))")
                 completion(INSendMessageIntentResponse(code: .failureRequiringAppLaunch, userActivity: nil))
                 return
             }
