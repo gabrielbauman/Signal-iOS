@@ -6,7 +6,7 @@
 import Foundation
 import SignalServiceKit
 
-class IntentsExtensionContext: NSObject, AppContext {
+final class IntentsExtensionContext: NSObject, AppContext {
     let type: SignalServiceKit.AppContextType = .intents
     let isMainAppAndActive = false
     let isMainAppAndActiveIsolated = false

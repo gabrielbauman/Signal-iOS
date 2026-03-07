@@ -8,7 +8,7 @@ import SignalServiceKit
 
 private let globalEnvironment = IntentsEnvironment()
 
-class IntentHandler: INExtension {
+final class IntentHandler: INExtension {
     override func handler(for intent: INIntent) -> Any {
         if intent is INSendMessageIntent {
             return SendMessageIntentHandler(environment: globalEnvironment)

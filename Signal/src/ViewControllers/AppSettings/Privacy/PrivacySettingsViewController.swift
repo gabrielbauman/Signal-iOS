@@ -247,16 +247,16 @@ class PrivacySettingsViewController: OWSTableViewController2 {
         let siriSection = OWSTableSection()
         siriSection.headerTitle = OWSLocalizedString(
             "SETTINGS_SIRI_SECTION_TITLE",
-            comment: "Header for the Siri voice actions section in privacy settings."
+            comment: "Header for the Siri voice actions section in privacy settings.",
         )
         siriSection.footerTitle = OWSLocalizedString(
             "SETTINGS_SIRI_SECTION_FOOTER",
-            comment: "Footer explaining that Siri voice actions send message content and contact names to Apple servers."
+            comment: "Footer explaining that Siri voice actions send message content and contact names to Apple servers.",
         )
         siriSection.add(.switch(
             withText: OWSLocalizedString(
                 "SETTINGS_SIRI_SEND_MESSAGES_TOGGLE",
-                comment: "Label for the toggle to enable sending messages via Siri voice commands."
+                comment: "Label for the toggle to enable sending messages via Siri voice commands.",
             ),
             isOn: {
                 return SSKEnvironment.shared.databaseStorageRef.read { tx in
@@ -264,7 +264,7 @@ class PrivacySettingsViewController: OWSTableViewController2 {
                 }
             },
             target: self,
-            selector: #selector(didToggleSiriActionsSwitch)
+            selector: #selector(didToggleSiriActionsSwitch),
         ))
         contents.add(siriSection)
 
@@ -370,17 +370,17 @@ class PrivacySettingsViewController: OWSTableViewController2 {
             let actionSheet = ActionSheetController(
                 title: OWSLocalizedString(
                     "SETTINGS_SIRI_PRIVACY_WARNING_TITLE",
-                    comment: "Title for the Siri privacy warning alert."
+                    comment: "Title for the Siri privacy warning alert.",
                 ),
                 message: OWSLocalizedString(
                     "SETTINGS_SIRI_PRIVACY_WARNING_MESSAGE",
-                    comment: "Message warning that enabling Siri will send message content and contact names to Apple servers for processing."
-                )
+                    comment: "Message warning that enabling Siri will send message content and contact names to Apple servers for processing.",
+                ),
             )
             actionSheet.addAction(ActionSheetAction(
                 title: OWSLocalizedString(
                     "SETTINGS_SIRI_ENABLE_BUTTON",
-                    comment: "Button to confirm enabling Siri voice actions after reading the privacy warning."
+                    comment: "Button to confirm enabling Siri voice actions after reading the privacy warning.",
                 ),
                 style: .default,
                 handler: { [weak self] _ in
@@ -395,12 +395,12 @@ class PrivacySettingsViewController: OWSTableViewController2 {
                                 OWSActionSheets.showActionSheet(
                                     title: OWSLocalizedString(
                                         "SETTINGS_SIRI_AUTHORIZATION_DENIED_TITLE",
-                                        comment: "Title for alert shown when Siri access is denied."
+                                        comment: "Title for alert shown when Siri access is denied.",
                                     ),
                                     message: OWSLocalizedString(
                                         "SETTINGS_SIRI_AUTHORIZATION_DENIED_MESSAGE",
-                                        comment: "Message explaining that Siri access was denied and the user should enable it in Settings."
-                                    )
+                                        comment: "Message explaining that Siri access was denied and the user should enable it in Settings.",
+                                    ),
                                 )
                             case .notDetermined:
                                 break
@@ -410,14 +410,14 @@ class PrivacySettingsViewController: OWSTableViewController2 {
                             self?.updateTableContents()
                         }
                     }
-                }
+                },
             ))
             actionSheet.addAction(ActionSheetAction(
                 title: CommonStrings.cancelButton,
                 style: .cancel,
                 handler: { [weak self] _ in
                     self?.updateTableContents()
-                }
+                },
             ))
             presentActionSheet(actionSheet)
         } else {

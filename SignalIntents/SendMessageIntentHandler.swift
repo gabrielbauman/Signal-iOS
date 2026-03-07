@@ -7,7 +7,7 @@ import Intents
 import LibSignalClient
 import SignalServiceKit
 
-class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
+final class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
 
     private let environment: IntentsEnvironment
 

@@ -6,7 +6,7 @@
 import Foundation
 import SignalServiceKit
 
-class IntentsEnvironment {
+final class IntentsEnvironment {
     let appReadiness: AppReadinessSetter
     let appContext: IntentsExtensionContext
 
