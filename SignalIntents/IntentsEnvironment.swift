@@ -37,6 +37,7 @@ final class IntentsEnvironment {
         }
 
         Logger.info("IntentsExtension setUp, pid: \(ProcessInfo.processInfo.processIdentifier), memoryUsage: \(LocalDevice.memoryUsageString)")
+        Logger.flush()
 
         let continuation = try await setUpDatabase()
         continuation.runLaunchTasksIfNeededAndReloadCaches()
