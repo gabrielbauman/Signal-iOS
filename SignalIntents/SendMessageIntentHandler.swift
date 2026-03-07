@@ -4,6 +4,7 @@
 //
 
 import Intents
+import LibSignalClient
 import SignalServiceKit
 
 class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
@@ -144,21 +145,17 @@ class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
 
         let databaseStorage = SSKEnvironment.shared.databaseStorageRef
 
-        // Look up the contact thread for this recipient
-        let thread: TSContactThread? = databaseStorage.read { tx in
-            // Try to find by phone number first, then by service ID
-            let address: SignalServiceAddress
-            if let phoneNumber = recipient.personHandle, phoneNumber.type == .phoneNumber,
-               let value = phoneNumber.value {
-                address = SignalServiceAddress(phoneNumber: value)
-            } else {
-                address = SignalServiceAddress(phoneNumber: personHandle)
-            }
-            return TSContactThread.getWithContactAddress(address, transaction: tx)
+        let address: SignalServiceAddress
+        if let handle = recipient.personHandle, handle.type == .phoneNumber, let value = handle.value {
+            address = SignalServiceAddress(phoneNumber: value)
+        } else if let serviceId = try? ServiceId.parseFrom(serviceIdString: personHandle) {
+            address = SignalServiceAddress(serviceId)
+        } else {
+            throw IntentHandlerError.contactNotFound
         }
 
-        guard let thread else {
-            throw IntentHandlerError.contactNotFound
+        let thread: TSContactThread = databaseStorage.write { tx in
+            TSContactThread.getOrCreateThread(withContactAddress: address, transaction: tx)
         }
 
         let messageTimestamp = MessageTimestampGenerator.sharedInstance.generateTimestamp()
@@ -213,6 +210,14 @@ class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
                 } else if let phoneNumber = signalAccount.recipientPhoneNumber {
                     address = SignalServiceAddress(phoneNumber: phoneNumber)
                 } else {
+                    return
+                }
+
+                // Never expose blocked or hidden contacts to Siri.
+                if SSKEnvironment.shared.blockingManagerRef.isAddressBlocked(address, transaction: tx) {
+                    return
+                }
+                if DependenciesBridge.shared.recipientHidingManager.isHiddenAddress(address, tx: tx) {
                     return
                 }
 
