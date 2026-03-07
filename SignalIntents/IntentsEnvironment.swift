@@ -19,12 +19,16 @@ class IntentsEnvironment {
     // MARK: - Setup
 
     @MainActor private var didStartAppSetup = false
+    @MainActor private var isReady = false
     @MainActor private var finalContinuation: AppSetup.FinalContinuation?
 
+    /// Ensures the full Signal environment is initialized. Idempotent — safe
+    /// to call from every intent handler entry point.
     @MainActor
-    func setUp() {
-        let debugLogger = DebugLogger.shared
+    func ensureReady() async throws {
+        if isReady { return }
 
+        let debugLogger = DebugLogger.shared
         if !didStartAppSetup {
             debugLogger.enableFileLogging(appContext: appContext, canLaunchInBackground: true)
             debugLogger.enableTTYLoggingIfNeeded()
@@ -33,10 +37,19 @@ class IntentsEnvironment {
         }
 
         Logger.info("IntentsExtension setUp, pid: \(ProcessInfo.processInfo.processIdentifier)")
+
+        let continuation = try await setUpDatabase()
+        continuation.runLaunchTasksIfNeededAndReloadCaches()
+        _ = continuation.setUpLocalIdentifiers(
+            willResumeInProgressRegistration: false,
+            canInitiateRegistration: false,
+        )
+
+        isReady = true
     }
 
     @MainActor
-    func setUpDatabase() async throws -> AppSetup.FinalContinuation {
+    private func setUpDatabase() async throws -> AppSetup.FinalContinuation {
         if let finalContinuation {
             return finalContinuation
         }

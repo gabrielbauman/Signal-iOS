@@ -18,40 +18,49 @@ class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
     // MARK: - Resolve Recipients
 
     func resolveRecipients(for intent: INSendMessageIntent, with completion: @escaping ([INSendMessageRecipientResolutionResult]) -> Void) {
-        guard isEnabled() else {
-            completion([.unsupported(forReason: .noAccount)])
-            return
-        }
-
-        guard let recipients = intent.recipients, !recipients.isEmpty else {
-            completion([.needsValue()])
-            return
-        }
-
-        var results = [INSendMessageRecipientResolutionResult]()
-        let databaseStorage = SSKEnvironment.shared.databaseStorageRef
-
-        for recipient in recipients {
-            guard let displayName = recipient.displayName, !displayName.isEmpty else {
-                results.append(.needsValue())
-                continue
+        Task { @MainActor in
+            do {
+                try await environment.ensureReady()
+            } catch {
+                completion([.unsupported(forReason: .noAccount)])
+                return
             }
 
-            let matches = databaseStorage.read { tx in
-                self.findContacts(named: displayName, tx: tx)
+            guard isEnabled() else {
+                completion([.unsupported(forReason: .noAccount)])
+                return
             }
 
-            switch matches.count {
-            case 0:
-                results.append(.unsupported(forReason: .noAccount))
-            case 1:
-                results.append(.success(with: matches[0]))
-            default:
-                results.append(.disambiguation(with: matches))
+            guard let recipients = intent.recipients, !recipients.isEmpty else {
+                completion([.needsValue()])
+                return
             }
+
+            var results = [INSendMessageRecipientResolutionResult]()
+            let databaseStorage = SSKEnvironment.shared.databaseStorageRef
+
+            for recipient in recipients {
+                guard let displayName = recipient.displayName, !displayName.isEmpty else {
+                    results.append(.needsValue())
+                    continue
+                }
+
+                let matches = databaseStorage.read { tx in
+                    self.findContacts(named: displayName, tx: tx)
+                }
+
+                switch matches.count {
+                case 0:
+                    results.append(.unsupported(forReason: .noAccount))
+                case 1:
+                    results.append(.success(with: matches[0]))
+                default:
+                    results.append(.disambiguation(with: matches))
+                }
+            }
+
+            completion(results)
         }
-
-        completion(results)
     }
 
     // MARK: - Resolve Content
@@ -67,34 +76,44 @@ class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
     // MARK: - Confirm
 
     func confirm(intent: INSendMessageIntent, completion: @escaping (INSendMessageIntentResponse) -> Void) {
-        guard isEnabled() else {
-            completion(INSendMessageIntentResponse(code: .failureRequiringAppLaunch, userActivity: nil))
-            return
-        }
+        Task { @MainActor in
+            do {
+                try await environment.ensureReady()
+            } catch {
+                completion(INSendMessageIntentResponse(code: .failureRequiringAppLaunch, userActivity: nil))
+                return
+            }
 
-        let hasLocalIdentifiers = SSKEnvironment.shared.databaseStorageRef.read { tx in
-            DependenciesBridge.shared.tsAccountManager.localIdentifiers(tx: tx) != nil
-        }
+            guard isEnabled() else {
+                completion(INSendMessageIntentResponse(code: .failureRequiringAppLaunch, userActivity: nil))
+                return
+            }
 
-        guard hasLocalIdentifiers else {
-            completion(INSendMessageIntentResponse(code: .failureRequiringAppLaunch, userActivity: nil))
-            return
-        }
+            let hasLocalIdentifiers = SSKEnvironment.shared.databaseStorageRef.read { tx in
+                DependenciesBridge.shared.tsAccountManager.localIdentifiers(tx: tx) != nil
+            }
 
-        completion(INSendMessageIntentResponse(code: .ready, userActivity: nil))
+            guard hasLocalIdentifiers else {
+                completion(INSendMessageIntentResponse(code: .failureRequiringAppLaunch, userActivity: nil))
+                return
+            }
+
+            completion(INSendMessageIntentResponse(code: .ready, userActivity: nil))
+        }
     }
 
     // MARK: - Handle
 
     func handle(intent: INSendMessageIntent, completion: @escaping (INSendMessageIntentResponse) -> Void) {
-        guard isEnabled() else {
-            completion(INSendMessageIntentResponse(code: .failureRequiringAppLaunch, userActivity: nil))
-            return
-        }
-
         Task { @MainActor in
             do {
-                try await self.setUpEnvironmentIfNeeded()
+                try await environment.ensureReady()
+
+                guard isEnabled() else {
+                    completion(INSendMessageIntentResponse(code: .failureRequiringAppLaunch, userActivity: nil))
+                    return
+                }
+
                 try await self.sendMessage(intent: intent)
                 completion(INSendMessageIntentResponse(code: .success, userActivity: nil))
             } catch {
@@ -106,21 +125,11 @@ class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
 
     // MARK: - Private
 
+    /// Must only be called after `environment.ensureReady()`.
     private func isEnabled() -> Bool {
         return SSKEnvironment.shared.databaseStorageRef.read { tx in
             SSKPreferences.areSiriActionsEnabled(transaction: tx)
         }
-    }
-
-    @MainActor
-    private func setUpEnvironmentIfNeeded() async throws {
-        environment.setUp()
-        let finalContinuation = try await environment.setUpDatabase()
-        finalContinuation.runLaunchTasksIfNeededAndReloadCaches()
-        _ = finalContinuation.setUpLocalIdentifiers(
-            willResumeInProgressRegistration: false,
-            canInitiateRegistration: false,
-        )
     }
 
     private func sendMessage(intent: INSendMessageIntent) async throws {
