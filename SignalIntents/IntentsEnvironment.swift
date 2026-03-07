@@ -45,6 +45,14 @@ class IntentsEnvironment {
             canInitiateRegistration: false,
         )
 
+        // Note that this does much more than set a flag; it will also run all
+        // deferred blocks.
+        appReadiness.setAppIsReady()
+
+        let appVersion = AppVersionImpl.shared
+        appVersion.dumpToLog()
+        appVersion.updateFirstVersionIfNeeded()
+
         isReady = true
     }
 
