@@ -197,62 +197,61 @@ class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
         }
     }
 
+    /// Maximum number of contact results to return from a Siri name query.
+    /// Bounded to prevent contact enumeration via broad queries.
+    private static let maxContactResults = 10
+
     private func findContacts(named name: String, tx: DBReadTransaction) -> [INPerson] {
-        let normalizedName = name.lowercased()
         var matches = [INPerson]()
 
-        SignalAccount.anyEnumerate(transaction: tx) { signalAccount, _ in
-            let fullName = signalAccount.fullName.lowercased()
-            let givenName = signalAccount.givenName.lowercased()
-            let familyName = signalAccount.familyName.lowercased()
-            let nickname = signalAccount.nickname.lowercased()
-
-            let isMatch = fullName.contains(normalizedName)
-                || givenName.contains(normalizedName)
-                || familyName.contains(normalizedName)
-                || (!nickname.isEmpty && nickname.contains(normalizedName))
-
-            if isMatch {
-                let address: SignalServiceAddress
-                if let serviceId = signalAccount.recipientServiceId {
-                    address = SignalServiceAddress(serviceId)
-                } else if let phoneNumber = signalAccount.recipientPhoneNumber {
-                    address = SignalServiceAddress(phoneNumber: phoneNumber)
-                } else {
-                    return
-                }
-
-                // Never expose blocked or hidden contacts to Siri.
-                if SSKEnvironment.shared.blockingManagerRef.isAddressBlocked(address, transaction: tx) {
-                    return
-                }
-                if DependenciesBridge.shared.recipientHidingManager.isHiddenAddress(address, tx: tx) {
-                    return
-                }
-
-                let handle: INPersonHandle
-                if let phoneNumber = signalAccount.recipientPhoneNumber {
-                    handle = INPersonHandle(value: phoneNumber, type: .phoneNumber, label: nil)
-                } else {
-                    handle = INPersonHandle(value: address.serviceIdUppercaseString, type: .unknown, label: nil)
-                }
-
-                var nameComponents = PersonNameComponents()
-                nameComponents.givenName = signalAccount.givenName
-                nameComponents.familyName = signalAccount.familyName
-
-                let person = INPerson(
-                    personHandle: handle,
-                    nameComponents: nameComponents,
-                    displayName: signalAccount.fullName,
-                    image: nil,
-                    contactIdentifier: nil,
-                    customIdentifier: nil,
-                    isMe: false,
-                    suggestionType: .none,
-                )
-                matches.append(person)
+        try? DependenciesBridge.shared.searchableNameIndexer.search(
+            for: name,
+            maxResults: Self.maxContactResults,
+            tx: tx,
+        ) { indexableName in
+            guard let signalAccount = indexableName as? SignalAccount else {
+                return
             }
+
+            let address: SignalServiceAddress
+            if let serviceId = signalAccount.recipientServiceId {
+                address = SignalServiceAddress(serviceId)
+            } else if let phoneNumber = signalAccount.recipientPhoneNumber {
+                address = SignalServiceAddress(phoneNumber: phoneNumber)
+            } else {
+                return
+            }
+
+            // Never expose blocked or hidden contacts to Siri.
+            if SSKEnvironment.shared.blockingManagerRef.isAddressBlocked(address, transaction: tx) {
+                return
+            }
+            if DependenciesBridge.shared.recipientHidingManager.isHiddenAddress(address, tx: tx) {
+                return
+            }
+
+            let handle: INPersonHandle
+            if let phoneNumber = signalAccount.recipientPhoneNumber {
+                handle = INPersonHandle(value: phoneNumber, type: .phoneNumber, label: nil)
+            } else {
+                handle = INPersonHandle(value: address.serviceIdUppercaseString, type: .unknown, label: nil)
+            }
+
+            var nameComponents = PersonNameComponents()
+            nameComponents.givenName = signalAccount.givenName
+            nameComponents.familyName = signalAccount.familyName
+
+            let person = INPerson(
+                personHandle: handle,
+                nameComponents: nameComponents,
+                displayName: signalAccount.fullName,
+                image: nil,
+                contactIdentifier: nil,
+                customIdentifier: nil,
+                isMe: false,
+                suggestionType: .none,
+            )
+            matches.append(person)
         }
 
         return matches
