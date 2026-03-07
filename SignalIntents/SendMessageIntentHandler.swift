@@ -118,7 +118,7 @@ class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
                 try await self.sendMessage(intent: intent)
                 completion(INSendMessageIntentResponse(code: .success, userActivity: nil))
             } catch {
-                Logger.error("Failed to send message via Siri: \(error)")
+                Logger.error("Failed to send message via Siri: \(type(of: error))")
                 completion(INSendMessageIntentResponse(code: .failure, userActivity: nil))
             }
         }
@@ -175,16 +175,25 @@ class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
             )
         }
 
+        // Enqueue the message for sending. Note: this enqueues the send job
+        // but does not wait for delivery confirmation, matching the main app's
+        // fire-and-forget pattern for message sends.
+        var preparationFailed = false
         await databaseStorage.awaitableWrite { tx in
-            guard let preparedMessage = try? unpreparedMessage.prepare(tx: tx) else {
+            do {
+                let preparedMessage = try unpreparedMessage.prepare(tx: tx)
+                _ = SSKEnvironment.shared.messageSenderJobQueueRef.add(
+                    .promise,
+                    message: preparedMessage,
+                    transaction: tx,
+                )
+            } catch {
                 owsFailDebug("Failed to prepare message for Siri send")
-                return
+                preparationFailed = true
             }
-            _ = SSKEnvironment.shared.messageSenderJobQueueRef.add(
-                .promise,
-                message: preparedMessage,
-                transaction: tx,
-            )
+        }
+        if preparationFailed {
+            throw IntentHandlerError.messagePreparationFailed
         }
     }
 
@@ -253,5 +262,6 @@ class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling {
         case missingContent
         case missingRecipient
         case contactNotFound
+        case messagePreparationFailed
     }
 }
