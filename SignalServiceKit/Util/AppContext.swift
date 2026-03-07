@@ -104,21 +104,21 @@ extension AppContext {
     public var isMainApp: Bool {
         return switch type {
         case .main: true
-        case .nse, .share: false
+        case .nse, .share, .intents: false
         }
     }
 
     public var isNSE: Bool {
         switch type {
         case .nse: true
-        case .main, .share: false
+        case .main, .share, .intents: false
         }
     }
 
     public var isShareExtension: Bool {
         switch type {
         case .share: true
-        case .main, .nse: false
+        case .main, .nse, .intents: false
         }
     }
 }
